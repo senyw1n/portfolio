@@ -14,9 +14,16 @@ export const STATIONS = [
 
 const FIGMA = {
   dortmate: 'https://www.figma.com/design/bAH38YcqmVi86RLrCn2Bw5/Untitled',
-  aiges: 'https://www.figma.com/design/bxF51HGquZW4AvIIs7GJ1B/%D0%A2%D0%97',
+  aiges: 'https://www.figma.com/design/WHBNRZFqFiIquwCUbWcvsd/Untitled?node-id=0-1',
   coffee: 'https://www.figma.com/design/Ra4juISp0416V8mUSb1iNY/Untitled?node-id=2-10',
 }
+// Общее для кейсов (не зависит от языка): ссылка, год, инструменты, картинки
+const CASES = {
+  dortmate: { id: 'dortmate', url: FIGMA.dortmate, year: '2025', tools: 'Figma', cover: '/cases/dortmate/cover.png', shots: [] },
+  aiges: { id: 'aiges', url: FIGMA.aiges, year: '', tools: 'Figma', cover: '/cases/aiges/cover.png', shots: [] },
+  coffee: { id: 'coffee', url: FIGMA.coffee, year: '', tools: 'Figma', cover: '/cases/coffee/hero.png', shots: [] },
+}
+
 const TG = 'https://t.me/senyw1n'
 const LINKEDIN = 'https://www.linkedin.com/in/sayat-zhaksybay-345513437/'
 
@@ -72,12 +79,65 @@ const ru = {
   },
   work: {
     title: 'Работы __из Figma__',
-    lead: 'Нажмите на экран монитора, чтобы открыть макет.',
+    lead: 'Нажмите на экран монитора, чтобы открыть кейс.',
     open: 'Открыть в Figma ↗',
+    caseCta: 'Смотреть кейс →',
+    sections: ['Задача', 'Процесс', 'Результат'],
+    prev: '← Предыдущий',
+    next: 'Следующий проект →',
+    close: 'Закрыть',
+    // Кейсы: task / process / result — по 1–3 предложения; пустые блоки на сайте не показываются.
+    // Картинки кладите в portfolio-3d/public/cases/<id>/ и указывайте путь: cover — обложка,
+    // shots — экраны и этапы ({ src, caption }).
     projects: [
-      { title: 'DortMate', tag: 'Дипломный проект · Narxoz', desc: 'Дипломная работа с университетом Narxoz: от идеи и сценариев до десятков готовых экранов.', url: FIGMA.dortmate },
-      { title: 'Редизайн сайта Aiges', tag: 'Тестовое задание · Web Design', desc: 'Редизайн сайта компании по ТЗ: новая структура страниц, сетка и визуальный стиль.', url: FIGMA.aiges },
-      { title: 'Кофейный концепт', tag: 'Личный проект', desc: 'Проект на тему кофе, сделанный для себя: пробовал новые приёмы и подходы в дизайне.', url: FIGMA.coffee },
+      {
+        ...CASES.dortmate,
+        title: 'DormMATE',
+        tag: 'Дипломный проект · Narxoz',
+        desc: 'Веб-сервис для общежитий университета Narxoz: заселение студентов, заявки и управление общежитиями в одном месте.',
+        role: 'UX/UI-дизайн',
+        task: 'Создать единую систему для общежитий университета: удобное размещение студентов, приём заявок на заселение и контроль заселения со стороны администрации.',
+        process: 'Спроектировал два сценария. Студент смотрит общежития и их удобства, подаёт заявку с документами и следит за её статусом в профиле. Администратор управляет студентами, общежитиями и заявками, распределяет места и импортирует или экспортирует данные в Excel.',
+        result: 'Десятки готовых экранов: главная, страницы общежитий, форма заявки, вход, профиль студента, админ-панель с таблицами и формами, а также веб-помощник для вопросов.',
+        shots: [
+          { src: '/cases/dortmate/home.png', caption: 'Главная: общежития и частые вопросы' },
+          { src: '/cases/dortmate/apply.png', caption: 'Заявка на заселение' },
+          { src: '/cases/dortmate/profile.png', caption: 'Профиль студента и статус заявки' },
+          { src: '/cases/dortmate/admin.png', caption: 'Админ-панель: управление студентами' },
+        ],
+      },
+      {
+        ...CASES.aiges,
+        title: 'Редизайн сайта Aiges',
+        tag: 'Тестовое задание · Web Design',
+        desc: 'Редизайн сайта digital-студии по ТЗ: главная, проекты, страница студии и стайлгайд.',
+        role: 'Веб-дизайн',
+        task: 'Тестовое задание: переработать сайт digital-студии AIGES так, чтобы он понятно показывал услуги, проекты и команду и подводил посетителя к заявке «Обсудить проект».',
+        process: 'Собрал структуру из трёх страниц и единую визуальную систему: монохромная палитра, шрифт Manrope, кнопки и карточки. На главной — услуги и избранные проекты, в «Проектах» — фильтры по направлениям, в «Студии» — подход в четыре шага, миссия и результаты в цифрах.',
+        result: 'Три страницы сайта и стайлгайд для разработки: цвета, типографика, кнопки, скругления и карточки.',
+        shots: [
+          { src: '/cases/aiges/home.png', caption: 'Главная: услуги и первый экран' },
+          { src: '/cases/aiges/projects.png', caption: 'Проекты с фильтрами' },
+          { src: '/cases/aiges/studio.png', caption: 'Страница студии' },
+          { src: '/cases/aiges/approach.png', caption: 'Подход в четыре шага и миссия' },
+        ],
+      },
+      {
+        ...CASES.coffee,
+        title: 'Ember Latte',
+        tag: 'Личный проект · Кофейный концепт',
+        desc: 'Промо-лендинг для фирменного латте: напиток раскрывается слой за слоем при прокрутке.',
+        role: 'UX/UI-дизайн',
+        task: 'Личный эксперимент: сделать промо-страницу для латте Ember Latte, где история напитка рассказывается не текстом, а его слоями — по мере прокрутки.',
+        process: 'Построил сюжет из пяти экранов: знакомство с напитком, разбор семи слоёв, акцент на фирменном Ember-слое, эспрессо и финальный призыв заказать. Тёмный фон и тёплый оранжевый свет передают «горячий» характер напитка; кнопки вынесены в отдельные компоненты.',
+        result: 'Прототип в Figma с переходами при прокрутке — пять экранов в едином стиле.',
+        shots: [
+          { src: '/cases/coffee/inside.png', caption: 'Внутри: семь слоёв напитка' },
+          { src: '/cases/coffee/ember.png', caption: 'Ember-слой: четыре ноты в одном глотке' },
+          { src: '/cases/coffee/espresso.png', caption: 'Эспрессо — самый важный слой' },
+          { src: '/cases/coffee/final.png', caption: 'Финал и призыв заказать' },
+        ],
+      },
     ],
   },
   path: {
@@ -157,12 +217,62 @@ const en = {
   },
   work: {
     title: 'Work __from Figma__',
-    lead: 'Click a monitor screen to open the design file.',
+    lead: 'Click a monitor screen to open the case study.',
     open: 'Open in Figma ↗',
+    caseCta: 'View case →',
+    sections: ['Challenge', 'Process', 'Outcome'],
+    prev: '← Previous',
+    next: 'Next project →',
+    close: 'Close',
     projects: [
-      { title: 'DortMate', tag: 'Graduation project · Narxoz', desc: 'My thesis project with Narxoz University: from the idea and user flows to dozens of finished screens.', url: FIGMA.dortmate },
-      { title: 'Aiges website redesign', tag: 'Test assignment · Web Design', desc: 'A company website redesign from a brief: new page structure, grid and visual style.', url: FIGMA.aiges },
-      { title: 'Coffee concept', tag: 'Personal project', desc: 'A coffee-themed side project where I tried out new techniques and approaches.', url: FIGMA.coffee },
+      {
+        ...CASES.dortmate,
+        title: 'DormMATE',
+        tag: 'Graduation project · Narxoz',
+        desc: 'A web service for Narxoz University dormitories: student housing, applications and dorm management in one place.',
+        role: 'UX/UI design',
+        task: 'Build a single system for the university dormitories: easy student placement, accepting housing applications and giving the administration control over check-ins.',
+        process: 'I designed two flows. Students browse dorms and their amenities, apply with their documents and track the status in their profile. Administrators manage students, dorms and applications, assign rooms and import or export data to Excel.',
+        result: 'Dozens of finished screens: home page, dorm pages, application form, sign-in, student profile, an admin panel with tables and forms, plus a web assistant for questions.',
+        shots: [
+          { src: '/cases/dortmate/home.png', caption: 'Home: dorms and FAQ' },
+          { src: '/cases/dortmate/apply.png', caption: 'Housing application' },
+          { src: '/cases/dortmate/profile.png', caption: 'Student profile and application status' },
+          { src: '/cases/dortmate/admin.png', caption: 'Admin panel: managing students' },
+        ],
+      },
+      {
+        ...CASES.aiges,
+        title: 'Aiges website redesign',
+        tag: 'Test assignment · Web Design',
+        desc: 'A redesign of a digital studio website from a brief: home, projects, studio page and a style guide.',
+        role: 'Web design',
+        task: 'Test assignment: rework the AIGES digital studio website so it clearly presents services, projects and the team, and leads visitors to the “Discuss a project” request.',
+        process: 'I built a three-page structure and a single visual system: a monochrome palette, the Manrope typeface, buttons and cards. The home page covers services and featured projects, Projects adds filters by area, and Studio shows a four-step approach, the mission and results in numbers.',
+        result: 'Three website pages and a style guide for development: colors, typography, buttons, corner radii and cards.',
+        shots: [
+          { src: '/cases/aiges/home.png', caption: 'Home: services and hero' },
+          { src: '/cases/aiges/projects.png', caption: 'Projects with filters' },
+          { src: '/cases/aiges/studio.png', caption: 'Studio page' },
+          { src: '/cases/aiges/approach.png', caption: 'Four-step approach and mission' },
+        ],
+      },
+      {
+        ...CASES.coffee,
+        title: 'Ember Latte',
+        tag: 'Personal project · Coffee concept',
+        desc: 'A promo landing page for a signature latte that reveals the drink layer by layer as you scroll.',
+        role: 'UX/UI design',
+        task: 'A personal experiment: a promo page for Ember Latte where the drink’s story is told through its layers as you scroll, not through blocks of text.',
+        process: 'I built a five-screen story: meet the drink, a breakdown of its seven layers, a focus on the signature Ember layer, espresso, and a final call to order. A dark background with warm orange light conveys the drink’s “hot” character; buttons live in separate components.',
+        result: 'A Figma prototype with scroll transitions — five screens in one consistent style.',
+        shots: [
+          { src: '/cases/coffee/inside.png', caption: 'Inside: seven layers of the drink' },
+          { src: '/cases/coffee/ember.png', caption: 'Ember layer: four notes in one sip' },
+          { src: '/cases/coffee/espresso.png', caption: 'Espresso, the key layer' },
+          { src: '/cases/coffee/final.png', caption: 'Finale and call to order' },
+        ],
+      },
     ],
   },
   path: {

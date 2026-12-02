@@ -3,6 +3,8 @@ import { useLang, useT, setLang } from '../i18n'
 import { useEffect, useState } from 'react'
 import Rich from './Rich'
 import Icon from './Icon'
+import CaseModal from './CaseModal'
+import { openCase } from '../caseStore'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -72,10 +74,10 @@ function WorkPanel({ t }) {
       <p className="lead">{w.lead}</p>
       <div className="list-m">
         {w.projects.map((p, i) => (
-          <a key={p.url} href={p.url} target="_blank" rel="noopener">
+          <button key={p.url} type="button" onClick={() => openCase(i)}>
             <small>{pad(i + 1)} · {p.tag}</small>
-            <b>{p.title} ↗</b>
-          </a>
+            <b>{p.title} →</b>
+          </button>
         ))}
       </div>
     </>
@@ -193,6 +195,8 @@ export default function Overlay({ active, go }) {
         <span>{pad(active)} / {pad(last)}</span>
         <button onClick={() => go(active + 1)} disabled={active === last} aria-label={t.ui.next}>▸</button>
       </div>
+
+      <CaseModal />
     </div>
   )
 }

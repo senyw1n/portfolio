@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { Edges, Html, Line, useCursor } from '@react-three/drei'
 import * as THREE from 'three'
 import { useT } from '../i18n'
+import { openCase } from '../caseStore'
 import { ACCENT, REDUCED } from './layout'
 import VoxelMe, { VOXEL_HEIGHT } from './VoxelMe'
 import ContactGlobe from './ContactGlobe'
@@ -177,7 +178,7 @@ function Monitor({ p, i, x, on, mobile }) {
   const t = useT()
   const [hov, setHov] = useState(false)
   useCursor(hov)
-  const open = () => window.open(p.url, '_blank', 'noopener')
+  const open = (e) => (e?.stopPropagation(), openCase(i))
   return (
     <group position={[x, 1.95, 0]} rotation-y={-x * 0.07}>
       <mesh onClick={open} onPointerOver={(e) => (e.stopPropagation(), setHov(true))} onPointerOut={() => setHov(false)}>
@@ -196,12 +197,12 @@ function Monitor({ p, i, x, on, mobile }) {
       </mesh>
       {!mobile && (
         <Html transform position={[0, 0, 0.08]} distanceFactor={400 / 120} zIndexRange={[5, 0]}>
-          <a
-            className={`screen ${hov ? 'hov' : ''} ${on ? 'on' : ''}`}
+          <button
+            type="button"
+            className={`screen ${hov ? 'hov' : ''} ${on ? 'on' : ''} ${p.cover ? 'has-cover' : ''}`}
+            style={p.cover ? { '--cover': `url(${p.cover})` } : undefined}
             tabIndex={on ? 0 : -1}
-            href={p.url}
-            target="_blank"
-            rel="noopener"
+            onClick={open}
             onPointerEnter={() => setHov(true)}
             onPointerLeave={() => setHov(false)}
           >
@@ -209,8 +210,8 @@ function Monitor({ p, i, x, on, mobile }) {
             <small>{p.tag}</small>
             <b>{p.title}</b>
             <p>{p.desc}</p>
-            <em>{t.work.open}</em>
-          </a>
+            <em>{t.work.caseCta}</em>
+          </button>
         </Html>
       )}
       {mobile && (

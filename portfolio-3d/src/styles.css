@@ -278,3 +278,64 @@ h2 em { font-style: normal; color: transparent; -webkit-text-stroke: 1px var(--t
 
 /* Подпись города на глобусе */
 .lbl.city { color: var(--ink); background: var(--accent); padding: 3px 8px; }
+
+/* ── Окно кейса ── */
+.case-backdrop {
+  position: fixed; inset: 0; z-index: 50; pointer-events: auto;
+  background: rgba(10, 11, 13, .72); display: grid; place-items: center; padding: 24px;
+  animation: fade .25s ease both;
+}
+@keyframes fade { from { opacity: 0; } }
+.case {
+  position: relative; width: min(860px, 100%); max-height: calc(100vh - 48px); overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--line); padding: clamp(20px, 3vw, 36px);
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 22px;
+  outline: none; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  animation: rise .45s cubic-bezier(.2, .7, .2, 1) both;
+}
+.case header { display: grid; gap: 10px; padding-right: 40px; }
+.case header small, .case-step small {
+  font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .08em; text-transform: uppercase;
+}
+.case h2 { max-width: none; font-size: clamp(28px, 3.4vw, 44px); }
+.case-close {
+  position: absolute; top: 14px; right: 14px; width: 40px; height: 40px;
+  border: 1px solid var(--line); font-size: 22px; line-height: 1; color: var(--text); background: var(--panel-2);
+}
+.case-close:hover { border-color: var(--accent); color: var(--accent); }
+.case-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); display: block; }
+.case-cover.blank {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px;
+  background:
+    linear-gradient(rgba(90, 184, 255, .07) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(90, 184, 255, .07) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--panel-2);
+}
+.case-cover.blank .num {
+  position: absolute; top: 10px; right: 22px; font-size: clamp(80px, 12vw, 140px); font-weight: 800; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px #3a4048;
+}
+.case-cover.blank b { font-size: clamp(22px, 2.6vw, 32px); letter-spacing: -.02em; }
+.case-step { border-left: 2px solid var(--accent); padding: 2px 0 2px 16px; display: grid; gap: 6px; }
+.case-step p { color: #c9ccd1; font-size: 16px; line-height: 1.6; max-width: 62ch; }
+.case-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+.case-shots figure { display: grid; gap: 6px; }
+.case-shots img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border: 1px solid var(--line); display: block; background: #fff; }
+.case-shots figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.case .btn:disabled { opacity: .35; pointer-events: none; }
+.screen { cursor: pointer; text-align: left; font: inherit; }
+@media (max-width: 899px) {
+  .case-backdrop { padding: 0; place-items: stretch; }
+  .case { max-height: 100vh; height: 100%; width: 100%; border: 0; }
+  .list-m button { text-align: left; border: 1px solid var(--line); background: var(--panel); padding: 10px 14px; display: block; width: 100%; }
+}
+
+/* В «Проектах» текста мало — затемнение слева не нужно, иначе гасит первый монитор */
+.ui:has(.content.is-compact)::before { display: none; }
+
+/* Обложка-картинка в кейсе — своя пропорция; на мониторе — фоном */
+img.case-cover { aspect-ratio: auto; height: auto; background: #1e1e1e; }
+.screen.has-cover {
+  background: linear-gradient(rgba(16, 17, 19, .35), rgba(16, 17, 19, .94) 62%), var(--cover) center top / cover no-repeat, var(--panel-2);
+}
+.screen.has-cover .num { display: none; }

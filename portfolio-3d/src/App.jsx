@@ -4,6 +4,7 @@ import { STATIONS } from './data'
 import { FOV } from './scene/layout'
 import Scene from './scene/Scene'
 import Overlay from './ui/Overlay'
+import { isCaseOpen } from './caseStore'
 import { Analytics } from '@vercel/analytics/react'
 
 // Убираем экран загрузки из index.html, когда сцена отрисовала первый кадр
@@ -29,7 +30,7 @@ export default function App() {
     let lock = 0
     const step = (d) => {
       const now = performance.now()
-      if (now < lock) return
+      if (now < lock || isCaseOpen()) return // пока открыт кейс, сцену не листаем
       lock = now + 850
       setActive((a) => clamp(a + d))
     }
@@ -39,7 +40,7 @@ export default function App() {
       step(d)
     }
     const onKey = (e) => {
-      if (e.target.closest?.('input, textarea')) return
+      if (isCaseOpen() || e.target.closest?.('input, textarea')) return
       if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key)) (e.preventDefault(), step(1))
       else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) (e.preventDefault(), step(-1))
       else if (e.key === 'Home') setActive(0)
