@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Edges, Html, Line, useCursor } from '@react-three/drei'
+import { Edges, Html, Line, useCursor, useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 import { useT } from '../i18n'
 import { openCase } from '../caseStore'
@@ -141,11 +141,9 @@ function Slab({ y, label, on, mobile }) {
       <boxGeometry args={[2.4, 0.34, 1.3]} />
       <meshStandardMaterial color={hov ? ACCENT : DARK} roughness={0.7} />
       <Edges color={hov ? '#0b0c0d' : LINE} />
-      {!mobile && (
-        <Label on={on} position={[0, 0, 0.66]} className={hov ? 'slab hov' : 'slab'}>
-          {label}
-        </Label>
-      )}
+      <Label on={on} position={[0, 0, 0.66]} className={`slab ${hov ? 'hov' : ''} ${mobile ? 'm' : ''}`}>
+        {label}
+      </Label>
     </mesh>
   )
 }
@@ -174,6 +172,36 @@ export function Skills({ on, mobile }) {
 }
 
 /* ── 03 Проекты: мониторы с работами ── */
+
+/* Обложка проекта прямо на экране монитора (на телефоне, где HTML-экран был бы слишком мелким).
+   Картинка заполняет экран «как cover» и прижата к верху. */
+const SCREEN_W = 3.0
+const SCREEN_H = 1.85
+function CoverPlane({ src, onClick }) {
+  const tex = useTexture(src)
+  const map = useMemo(() => {
+    const t = tex.clone()
+    t.colorSpace = THREE.SRGBColorSpace
+    const img = t.image
+    const imgAspect = img.width / img.height
+    const screenAspect = SCREEN_W / SCREEN_H
+    if (imgAspect > screenAspect) {
+      t.repeat.set(screenAspect / imgAspect, 1)
+      t.offset.set((1 - t.repeat.x) / 2, 0)
+    } else {
+      t.repeat.set(1, imgAspect / screenAspect)
+      t.offset.set(0, 1 - t.repeat.y)
+    }
+    t.needsUpdate = true
+    return t
+  }, [tex])
+  return (
+    <mesh position={[0, 0, 0.08]} onClick={onClick}>
+      <planeGeometry args={[SCREEN_W, SCREEN_H]} />
+      <meshBasicMaterial map={map} toneMapped={false} />
+    </mesh>
+  )
+}
 function Monitor({ p, i, x, on, mobile }) {
   const t = useT()
   const [hov, setHov] = useState(false)
@@ -214,12 +242,14 @@ function Monitor({ p, i, x, on, mobile }) {
           </button>
         </Html>
       )}
-      {mobile && (
-        <mesh position={[0, 0, 0.08]}>
+      {mobile && (p.cover ? (
+        <CoverPlane src={p.cover} onClick={open} />
+      ) : (
+        <mesh position={[0, 0, 0.08]} onClick={open}>
           <planeGeometry args={[3.0, 1.85]} />
-          <meshBasicMaterial color={i === 0 ? ACCENT : '#2a2f35'} />
+          <meshBasicMaterial color="#2a2f35" />
         </mesh>
-      )}
+      ))}
     </group>
   )
 }

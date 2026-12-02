@@ -207,6 +207,7 @@ h2 em { font-style: normal; color: transparent; -webkit-text-stroke: 1px var(--t
 .lbl.tag.now { color: var(--ink); background: var(--accent); border-color: var(--accent); }
 .lbl.slab { color: var(--text); }
 .lbl.slab.hov { color: var(--ink); }
+.lbl.slab.m { font-size: 8.5px; letter-spacing: -.02em; }
 
 /* Экран монитора (HTML в 3D) */
 .screen {
